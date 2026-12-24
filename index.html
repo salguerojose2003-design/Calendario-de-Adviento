@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestro diciembre · Calendario de Adviento</title>
+<link rel="stylesheet" href="estilos.css">
+<body>
+<div id="intro" hidden>
+  <button id="saltar">Saltar intro</button>
+  <div class="envoltorio">
+    <div class="label">Un regalo para ti</div>
+    <button id="caja" aria-label="Destapar el regalo">
+      <img class="base" src="arte/wrapped_gift.png" alt="">
+      <img class="sello" src="arte/sparkling_heart.png" alt="">
+      <img class="tapa" src="arte/wrapped_gift.png" alt="">
+    </button>
+    <h2>Nuestro diciembre</h2>
+    <button id="entrar">Abrir mi regalo ♥</button>
+  </div>
+</div>
+<div id="nevada" aria-hidden="true"></div>
+<header>
+  <div class="luces" aria-hidden="true"></div>
+  <div class="recuerdos" role="group" aria-label="Nuestras fotos"></div>
+  <div class="label">Calendario de Adviento</div>
+  <h1>Nuestro diciembre</h1>
+  <p id="dedicatoria"></p>
+  <div class="avance"><progress max="24" value="0" aria-label="Sorpresas abiertas"></progress><span id="cuenta"></span></div>
+</header>
+<main aria-label="24 sorpresas"></main>
+<footer>
+  <div id="firma"></div>
+  <button id="reiniciar" hidden>Reiniciar progreso</button>
+  <div id="aviso" role="status"></div>
+</footer>
+<dialog aria-labelledby="titulo">
+  <button id="cerrar" aria-label="Cerrar">×</button>
+  <div class="papel" aria-hidden="true"><div class="sobre"><i></i><b>♥</b></div></div>
+  <article>
+  <div id="adorno"></div>
+  <div id="fecha"></div>
+  <h2 id="titulo"></h2>
+  <img hidden alt="Un recuerdo nuestro">
+  <p id="mensaje"></p>
+  <section id="juego" hidden></section>
+  <section id="premio" hidden></section>
+  <section id="extra" aria-label="Sorpresa extra" hidden></section>
+  <button id="volver">Volver al calendario</button>
+  </article>
+</dialog>
+<dialog id="visor" aria-label="Foto ampliada">
+  <button aria-label="Cerrar foto" autofocus>×</button>
+  <img alt="">
+  <span aria-hidden="true">♥</span>
+</dialog>
+<script src="mis-fotos.js"></script>
+<script src="regalos.js"></script>
+<script src="dibujos.js"></script>
+<script src="sorpresas.js"></script>
+<script src="juegos.js"></script>
+<script src="calendario.js"></script>
+</body>
+</html>

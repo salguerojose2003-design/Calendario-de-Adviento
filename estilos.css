@@ -1,0 +1,410 @@
+* {box-sizing:border-box}
+body {
+  margin:0; color:#174d40; text-align:center; font:17px Georgia,serif;
+  background:radial-gradient(#aa6f3a13 1px, transparent 1px) 0 0/9px 9px,#fff7e9;
+}
+header {padding:38px 10px 26px}
+.label,#fecha {font: bold 11px Arial,sans-serif; text-transform:uppercase; letter-spacing:3px}
+.label:before,.label:after {content:"✦";color:#bf8834;margin:0 12px}
+h1,h2 {color:#a52132; font-weight:normal; letter-spacing:-.045em; text-wrap:balance}
+h1 {font-size:clamp(37px,7vw,80px);margin:10px 0 5px;line-height:1.1;font-style:italic}
+p {margin:0;line-height:1.55}
+.avance {display:flex;align-items:center;justify-content:center;gap:12px;margin-top:15px;font:13px Arial,sans-serif}
+progress {width:128px;height:7px;accent-color:#ae2736;border:0;border-radius:8px;overflow:hidden;background:#eadbc4}
+progress::-webkit-progress-bar {background:#eadbc4}
+progress::-webkit-progress-value {background:#ae2736;border-radius:8px}
+main {display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.2vw,15px);width:min(93%,1010px);margin:auto}
+button {font:inherit;border:none;cursor:pointer;background:none;color:inherit}
+button:focus-visible {outline:3px solid #147cba;outline-offset:3px}
+main button {
+  position:relative;aspect-ratio:1.05;border-radius:14px;color:#fff1d5;
+  box-shadow:0 3px 0 #71300926,0 5px 12px #74370012;
+  background:radial-gradient(ellipse at top left,#ffffff10,transparent),var(--base);
+  transition:transform .22s;
+}
+.r {--base:#b12235}
+.g {--base:#104c41}
+.p {--base:#f5bcb6;color:#942234}
+.s {--base:#aad0bb;color:#13473e}
+main button:before,dialog:before {content:"";position:absolute;inset:6px;border:1px dashed currentColor;border-radius:10px;opacity:.6;pointer-events:none}
+main span {position:absolute;left:11%;top:7%;font-size:clamp(21px,2.7vw,34px);font-style:italic}
+main svg {position:absolute;left:8%;width:84%;bottom:6%;filter:drop-shadow(0 3px 1px #47101720)}
+.candado,main button:after {display:none;position:absolute;right:12%;top:13%;width:11%;left:auto}
+[data-estado=cerrada] .candado {display:block}
+[data-estado=abierta]:after {display:block;content:"♥"}
+[data-estado=abierta]:before {border-style:solid}
+@media(hover:hover) {main button:hover {transform:translateY(-5px) rotate(-2deg)}}
+footer {padding:35px 0;font-style:italic}
+#reiniciar {margin-top:10px;padding:12px;font:14px Georgia;text-decoration:underline;text-underline-offset:4px}
+#aviso {font-size:14px}
+dialog {width:min(92%,440px);padding:32px;border:0;background:#fff6e5;color:inherit;border-radius:20px;max-height:90dvh}
+dialog:before {inset:9px;border-color:#bc8739}
+dialog::backdrop {background:#082c26a8;backdrop-filter:blur(5px)}
+body:has(dialog[open]) {overflow:hidden}
+#adorno svg {width:102px;background:#9ac4b1;border-radius:50%;height:102px;margin-bottom:14px}
+#cerrar {position:absolute;right:15px;top:12px;font-size:31px}
+#volver {border-radius:40px;padding:12px 22px;background:#a52132;color:white;margin-top:22px;font:15px Arial,sans-serif}
+h2 {font-size:34px;margin:12px 0}
+img {width:100%;max-height:32vh;object-fit:contain;margin-bottom:10px}
+@media(max-width:760px) {
+  main {grid-template-columns:repeat(3,1fr);max-width:540px}
+  main span {font-size:clamp(20px,5vw,30px)}
+  header {padding-top:28px}
+  .label {font-size:10px;letter-spacing:2px}
+}
+@media(prefers-reduced-motion:reduce){main button{transition:none}}
+.marco {position:relative;perspective:600px;aspect-ratio:1.05}
+.marco button {width:100%;height:100%;display:block;transform-style:preserve-3d}
+@media(prefers-reduced-motion:no-preference) {
+  dialog[open] article {animation:carta .48s ease-out both}
+  #adorno {animation:flotar 3s ease-in-out infinite}
+  @media(hover:hover) {
+    .marco button:hover {transform:translateY(-4px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg));box-shadow:0 10px 16px #61351c30}
+    main button:hover svg:not(.candado) {transform:translateZ(23px)}
+    main svg {transition:transform .22s}
+  }
+}
+@keyframes carta {
+  from {opacity:0;transform:perspective(800px) translateY(65px) rotateX(-32deg) scale(.75)}
+  to {opacity:1;transform:perspective(800px) translateY(0) rotateX(0) scale(1)}
+}
+@keyframes latido {from {transform:scale(.3)} 75% {transform:scale(1.23)}}
+@keyframes flotar {50% {transform:perspective(400px) rotateY(18deg) translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){main button:hover{transform:none}}
+
+/* Postales y guirnalda */
+header {position:relative;padding-top:65px;overflow:clip}
+.luces {position:absolute;inset:-19px -2% auto;height:42px;border-bottom:1px solid #476459;border-radius:50%;display:flex;justify-content:space-around;align-items:center}
+.luces i {position:relative;background:#ffc054;width:9px;height:14px;border-radius:50%;box-shadow:0 0 14px #ffb12b}
+.luces i:nth-child(3n) {background:#bd3744}
+.luces i:before {content:"";position:absolute;bottom:100%;left:2px;width:5px;height:5px;background:#174d40}
+.recuerdos {position:absolute;z-index:2;width:min(98%,1080px);left:50%;top:75px;translate:-50% 0;pointer-events:none}
+.recuerdos div {position:absolute;width:14%;pointer-events:auto;rotate:-9deg;translate:0 var(--viaje,0px)}
+.recuerdos div:last-child {right:1%;rotate:11deg;translate:0 calc(-1 * var(--viaje,0px))}
+.recuerdos span:before {content:"";position:absolute;z-index:1;top:-6px;width:45%;height:18px;left:28%;rotate:-4deg;background:#eac886b8}
+.recuerdos svg,.recuerdos img {display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 24%;margin:0;background:#a9cdb9;color:#fff1d5}
+.recuerdos div:last-child svg {background:#f6bcb5}
+.recuerdos:after {content:"✦";color:#c79032;position:absolute;left:17%;top:9px;font-size:23px}
+@media(max-width:760px){
+  .recuerdos {top:48px;width:min(72vw,248px)}
+  .recuerdos div {width:46%;left:4%}
+  .recuerdos div:last-child {left:50%;top:4px}
+  .recuerdos:after {left:-5%}
+  header {padding-top:202px}
+  .luces i:nth-child(even){visibility:hidden}
+}
+/* Sobre plegado */
+.papel {display:none}
+#cerrar {z-index:5}
+#adorno svg {width:75px;height:75px}
+#extra:not(:empty) {margin-top:17px;border-top:1px dashed #bc8739;padding:13px 0 0}
+#extra button,#extra a {display:inline-block;background:#175544;color:#fff8ec;padding:10px 13px;min-width:43px;min-height:43px;margin:3px;border-radius:14px;text-decoration:none;font:16px Georgia}
+#extra button:disabled {background:#ffd787;color:#9d2331}
+#extra output:not(:empty),#extra small {display:block;margin:8px auto;line-height:1.4;color:#972337}
+#extra textarea {width:100%;padding:12px;font:inherit;border:1px solid #c79655;background:#fffdf4}
+#extra canvas {display:block;width:100px;margin:0 auto 9px;rotate:-4deg;box-shadow:2px 4px 10px #42151444}
+.amanecer {background:linear-gradient(#ffcd9466,#ffe4b100)}
+.final {background:radial-gradient(ellipse at top,#ffe2a0,transparent 42%),#fff7e6}
+.final #adorno:after,.final #adorno:before {content:"✧ ✦";display:inline-block;vertical-align:35px;color:#ae732a;font-size:26px}
+@media(prefers-reduced-motion:no-preference) {
+  h1,.label,#dedicatoria,.avance,.visible {animation:entrada .75s cubic-bezier(.18,.7,.2,1) var(--espera,0s) both}
+  h1 {--espera:.1s}
+  #dedicatoria {--espera:.24s}
+  .avance {--espera:.34s}
+  .recuerdos span {animation:mecer 7s ease-in-out infinite}
+  .recuerdos div:last-child span {animation-delay:-3.5s}
+  .luces i,.recuerdos:after {animation-name:brillo;animation-iteration-count:infinite;animation-duration:3s}
+  dialog.regalo[open] {animation:fondo 1.22s both}
+  .regalo[open] article {animation-delay:.86s}
+  .regalo[open] #mensaje {animation:entrada .6s 1.1s both}
+  .regalo[open] #extra {animation:entrada .6s 1.25s both}
+  .regalo[open] .papel {display:grid;place-items:center;position:fixed;inset:0;pointer-events:none;z-index:3;animation:retirar 1.35s both}
+  .sobre {position:relative;width:min(70vw,310px);aspect-ratio:1.6;background:#851f31;perspective:750px;box-shadow:0 14px 24px #27051555}
+  .sobre:before,.sobre:after,.sobre i {content:"";position:absolute;inset:0}
+  .sobre:before {background:#e77572;clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);z-index:2}
+  .sobre:after {background:#c63846;clip-path:polygon(0 100%,50% 35%,100% 100%);z-index:2}
+  .sobre i {background:#ef9a8e;clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;animation:solapa .55s .15s both}
+  .sobre b {display:grid;place-items:center;position:absolute;inset:5%;background:#fff5dc;color:#ab2435;font-size:45px;animation:salir .6s .58s both}
+  .final[open] #adorno:before,.final[open] #adorno:after {animation:latido 1.5s 1s 3}
+  .final[open] canvas {animation:entrada 1s 1.6s both}
+  .amanecer button {animation:entrada 1.5s both}
+  #extra.respiro button:disabled {animation:respirar 9s}
+}
+@keyframes respirar {44%{scale:1.35}}
+@keyframes entrada {from {opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes brillo {50% {opacity:.48}}
+@keyframes solapa {0%{z-index:4}49%{z-index:4}50%{z-index:0}100%{transform:rotateX(178deg);z-index:0}}
+@keyframes salir {from{transform:translateY(0)}to{transform:translateY(-88%) rotate(-5deg)}}
+@keyframes retirar {0%{opacity:0;transform:translateY(30px)}18%,68%{opacity:1;transform:none}100%{opacity:0;transform:translateY(120px);visibility:hidden}}
+@keyframes fondo {0%,70%{background:transparent;border-color:transparent;box-shadow:none}100%{background-color:#fff6e5}}
+@media(prefers-reduced-motion:reduce){.recuerdos div,.recuerdos div:last-child{translate:none}}
+#extra.dia21 {display:grid;grid-template-columns:repeat(5,1fr);justify-items:center}
+.dia21 output {grid-column:1/-1}
+.dia21 button:nth-of-type(1){grid-column:2}
+.dia21 button:nth-of-type(2){grid-column:4}
+.dia21 button:nth-of-type(3){grid-column:1}
+.dia21 button:nth-of-type(4){grid-column:3}
+.dia21 button:nth-of-type(5){grid-column:5}
+.dia21 button:nth-of-type(6){grid-column:1}
+.dia21 button:nth-of-type(7){grid-column:5}
+.dia21 button:nth-of-type(8){grid-column:2}
+.dia21 button:nth-of-type(9){grid-column:4}
+.dia21 button:nth-of-type(10){grid-column:3}
+#extra.dia21 button {padding:0;margin:1px;border-radius:50%}
+#extra.dia21 button:disabled {color:#fff1d5;background:#ae2439}
+@media(max-width:760px){.recuerdos div:first-child{translate:0 calc(-.35 * var(--viaje,0px))}}
+@media(prefers-reduced-motion:no-preference){
+  .regalo[open]:before,.regalo[open] #cerrar {animation:entrada .4s 1s both}
+  .final[open] #adorno:before,.final[open] #adorno:after {font-size:24px;animation:destellos 2.5s 1s both}
+  @keyframes destellos {from{opacity:0;transform:scale(.2)}60%{color:#bc3136;transform:scale(1.5) rotate(14deg)}}
+}
+@media(max-width:350px){dialog {padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){.recuerdos div:first-child{translate:none}}
+
+
+/* Portada */
+[hidden]{display:none!important}
+body:has(#intro:not([hidden])){overflow:hidden}
+#intro {position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse,#206352,#0a3934);color:#fff0d3}
+#intro:before,#intro:after {content:"";position:absolute;pointer-events:none;inset:16px;border:1px solid #f4cc8385;border-radius:26px}
+#intro:after {inset:23px;border:1px dashed #f4cc8366}
+#intro h2{font-size:clamp(34px,6vw,76px);font-style:italic;color:inherit;margin:0 0 28px}
+.envoltorio{padding:65px 24px 45px}
+#saltar{position:absolute;z-index:2;top:33px;right:38px;font:14px Georgia;padding:8px}
+#caja{width:min(65vw,35vh,330px);margin:14px auto;filter:drop-shadow(0 15px 10px #00291d66)}
+
+#entrar,#premio a {border-radius:50px;padding:14px 25px;background:#fff1d5;color:#932138;font:bold 17px Georgia;text-decoration:none}
+#entrar:before{content:"";display:block;position:absolute;left:18%;bottom:-16px;background:#ffe6a1;height:2px;width:64%}
+#entrar{position:relative}
+#intro .label:before,#intro .label:after {color:#ffd581}
+#intro .label{letter-spacing:2px}
+#premio:not([hidden]){display:grid;justify-items:center;gap:9px;margin-top:16px}
+#premio :is(canvas,img){width:102px;border:5px solid #fffdf4;box-shadow:0 4px 12px #53291042;rotate:-4deg}
+#premio a {background:#155446;color:#fff1d5;margin-top:5px}
+#premio button {text-decoration:underline;font-size:15px;padding:9px}
+#extra:empty{display:none}
+.jugando #adorno svg {margin:0;width:62px;height:62px}
+.jugando h2{font-size:28px;margin:8px auto}
+.jugando #mensaje{font-size:16px}
+#juego output {display:block;min-height:29px;padding-top:6px;color:#a42133}
+#juego>div {display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:auto;max-width:258px}
+#juego button {border-radius:14px;background:#1a584a;color:#ffe7bb;aspect-ratio:1;display:grid;place-items:center;position:relative;box-shadow:0 3px 0 #0a392f;font-size:23px;padding:2px;touch-action:manipulation}
+#juego svg{width:100%;pointer-events:none}
+#juego button:disabled{background:#afd5bb;color:#982843;box-shadow:none}
+#juego.modo-busca button:disabled:not(.bien){opacity:.45}
+#juego.modo-arma>div{grid-template-columns:1fr 1fr;gap:2px}
+#juego.modo-arma button{aspect-ratio:60/46;border-radius:4px;padding:0;box-shadow:none}
+#juego .seleccion {outline:3px solid #d89e22;z-index:1}
+#juego.modo-orden b{position:absolute;background:#fff5df;color:#a02133;border-radius:50%;width:32px;line-height:32px}
+#juego.modo-luces{position:static;inset:auto;border:0;height:auto}
+#juego.modo-luces>div{display:flex;flex-wrap:wrap;justify-content:center;max-width:232px}
+#juego.modo-luces button{border-radius:50%;width:49px}
+#juego.modo-luces button:disabled{background:#ffc859;box-shadow:0 0 14px #ffc148;color:#fffcee}
+#juego.modo-ritmo button{font-size:18px}
+@media(prefers-reduced-motion:no-preference){
+  #intro:not(.abrir) #caja img{animation:flotar 3s ease-in-out infinite}
+  #intro h2,#entrar{animation:entrada .9s both}
+  #entrar:before{animation:cargar 1s both}
+
+  #intro.abrir{animation:fundir 1.05s both}
+  .inicio header {animation:entrada .85s both}
+  .inicio .visible {animation-name:deslizar}
+  #juego button,#juego button svg {transition:rotate .28s,background .22s,scale .22s}
+  #juego button:active {scale:.9}
+  #juego.modo-atrapa svg,.ganado>div {animation:latido .5s both}
+  dialog.regalo[open] #premio {animation:entrada .6s 1.15s both}
+  #premio :is(canvas,img) {animation:flotar 4s ease-in-out infinite}
+}
+@keyframes cargar {from{scale:0 1}}
+
+@keyframes fundir {60%{opacity:1}to{opacity:0}}
+@keyframes deslizar {from{opacity:0;transform:translateY(35px) rotate(-4deg)}}
+
+#juego button:not(:disabled){background:#3c4c69;box-shadow:0 3px 0 #24334a}
+#juego.modo-arma button:not(:disabled){box-shadow:none}
+#juego.modo-orden b{bottom:2px;right:2px;font-size:18px;width:25px;line-height:25px}
+#intro .destellos {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.destellos i{position:absolute;color:#f9d391;opacity:.6;font-style:normal}
+@media(prefers-reduced-motion:no-preference){
+  .destellos i{animation-name:nevar;animation-iteration-count:infinite;animation-timing-function:linear}
+
+
+
+}
+@keyframes nevar{from{transform:translate(-8px,-8vh) rotate(0deg)}to{transform:translate(20px,108vh) rotate(180deg)}}
+
+
+
+/* Portadas de Canva */
+.con-foto img {position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:inherit;margin:0;pointer-events:none}
+.con-foto span,.con-foto .candado,.con-foto[data-estado=abierta]:after {background:#fff6e5;color:#952334;border-radius:50%;display:grid;place-items:center;line-height:1.15;width:1.22em;height:1.22em}
+.con-foto span {left:6%;top:6%;font-size:clamp(18px,2.3vw,28px);min-width:1.5em;min-height:1.5em}
+.con-foto .candado {display:none;padding:4px;width:20%;height:auto;right:6%;top:6%}
+.con-foto[data-estado=abierta]:after {right:6%;top:6%}
+#adorno .portada {background:transparent;border-radius:0}
+#juego.modo-arma .portada {background:#f7e6cb}
+.con-foto[data-estado=cerrada] .candado {display:block}
+#juego.modo-arma button:has(.portada) {aspect-ratio:1}
+
+/* Pequeñas escenas de invierno */
+main button:not(.con-foto) {
+  background:radial-gradient(ellipse at 50% 66%,#fff9dd36,transparent 58%),
+    linear-gradient(155deg,#ffffff12,transparent 55%,#3c111321),var(--base);
+  box-shadow:inset 0 2px 2px #ffffff38,inset 0 -3px 4px #42051a1a,0 4px 0 #5a26171c,0 7px 13px #8b5d3019;
+}
+main .miniatura {bottom:5%;width:90%;left:5%;filter:drop-shadow(0 5px 4px #43201a42)}
+main button:not(.con-foto) span {z-index:1;left:10%;top:6%;font-size:clamp(19px,2.35vw,30px)}
+main .p .miniatura path,main .s .miniatura path {fill:#fff8e6}
+.marco:last-child button:not(.con-foto):before {border:3px double #ffe0a2;opacity:.95}
+#premio img {max-height:none;object-fit:contain;margin:0 0 6px}
+@media(prefers-reduced-motion:no-preference){
+  main button:hover .miniatura path {animation:brillo 1s ease-in-out infinite}
+}
+
+/* Regalo de bienvenida y nieve */
+#caja {display:block;position:relative;isolation:isolate;padding:0;aspect-ratio:1;width:min(54vw,28svh,260px);margin:22px auto 30px}
+#caja img {position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;pointer-events:none}
+#caja .base {clip-path:inset(46% 0 0)}
+#caja .tapa {clip-path:inset(0 0 53%);transform-origin:45% 45%}
+#caja .sello {opacity:0;z-index:-1}
+#caja:after {content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(#ffde7733, transparent 70%);z-index:-2}
+#intro .envoltorio {position:relative;z-index:1}
+#saltar,#cerrar,#volver,#premio button,#extra button {min-height:44px;min-width:44px}
+button,a {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#nevada {position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:21;contain:strict}
+#nevada i {position:absolute;top:-24px;width:var(--tam);height:var(--tam);font:var(--tam)/1 Georgia;color:white;opacity:0;text-shadow:0 1px 4px #45789555}
+#nevada i:empty {border-radius:50%;background:white;box-shadow:0 0 4px #709bb44a}
+body:has(dialog[open]) #nevada {visibility:hidden}
+body:has(dialog[open]) #nevada i {animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){
+  #nevada i {animation:caer var(--dur) linear var(--demora) infinite}
+  #intro.abrir .tapa {animation:destapar .85s cubic-bezier(.35,0,.38,1) both}
+  #intro.abrir .sello {animation:corazonSorpresa .88s .12s both}
+  #intro.abrir .base {animation:hundir .8s both}
+  #intro.abrir .label {transition:opacity .25s;opacity:0}
+  #intro.abrir #caja {animation-play-state:paused}
+  @media(hover:none){main button:active {transform:scale(.95)}}
+}
+@keyframes destapar {
+  12% {transform:translateY(3%)}
+  50% {opacity:1;transform:translate(-8%,-42%) rotate(-18deg)}
+  to {opacity:0;transform:translate(-39%,-77%) rotate(-42deg)}
+}
+@keyframes hundir {12%{transform:translateY(3%)}to{transform:translateY(12%)}}
+@keyframes corazonSorpresa {
+  from {opacity:0;transform:scale(.2)}
+  60% {opacity:1;transform:translateY(-48%) scale(.72)}
+  to {opacity:1;transform:translateY(-58%) scale(.65)}
+}
+@keyframes caer {
+  0% {opacity:0;transform:translate3d(0,0,0)}
+  10% {opacity:.85}
+  32% {transform:translate3d(var(--brisa),34vh,0) rotate(70deg)}
+  69% {transform:translate3d(calc(-.5 * var(--brisa)),73vh,0) rotate(140deg);opacity:.65}
+  100% {transform:translate3d(var(--brisa),calc(100vh + 60px),0) rotate(200deg);opacity:0}
+}
+@media(max-width:760px),(max-height:540px) {
+  body {-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #intro {padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overscroll-behavior:contain}
+  #intro:before {inset:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+  #intro:after {inset:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+  #saltar {top:calc(20px + env(safe-area-inset-top));right:calc(24px + env(safe-area-inset-right))}
+  #intro h2 {font-size:clamp(30px,9.5vw,51px)}
+  #entrar {min-height:52px}
+  #intro .label {font-size:11px}
+  #intro .envoltorio {padding:64px 14px 50px}
+  .marco button {border-radius:12px}
+  main {width:calc(100% - 24px);gap:10px}
+  main button:before {inset:4px}
+  main button:not(.con-foto) span {font-size:clamp(19px,5.8vw,27px)}
+  .candado {width:13%}
+  dialog {box-sizing:border-box;padding:20px 22px 24px;width:min(94vw,440px);max-width:calc(100% - 16px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);overscroll-behavior:contain;scroll-padding-top:48px}
+  dialog:before {display:none}
+  dialog {outline:1px dashed #bc87397d;outline-offset:-8px}
+  #cerrar {position:sticky;display:block;top:0;background:#fff5e6;color:#922438;margin:-10px -10px -34px auto;border-radius:50%;line-height:1}
+  #adorno svg {margin:0 0 6px}
+  #mensaje {text-wrap:pretty;font-size:16px;line-height:1.48}
+  #premio:not([hidden]) {grid-template-columns:38% 1fr;gap:6px 12px;align-items:end}
+  #premio :is(img,canvas) {width:100%;max-width:116px;grid-row:span 2;align-self:center}
+  #premio a {width:100%;padding:14px 8px;font-size:16px;border-radius:19px;overflow-wrap:anywhere}
+  #premio button {align-self:start}
+  #volver {margin-top:16px}
+  #juego>div {max-width:clamp(185px,38dvh,282px)}
+  #juego.modo-luces>div {max-width:221px}
+  #juego.modo-arma>div {max-width:clamp(180px,36dvh,255px)}
+  #juego button {min-width:0}
+  #extra textarea {font-size:16px}
+  .sobre {width:min(70vw,47dvh,300px)}
+}
+@media(max-height:600px) {
+  .jugando #adorno svg {height:47px;width:47px}
+  .jugando h2 {margin:4px 0;font-size:24px}
+  #intro .envoltorio {padding:44px 0 30px}
+  #caja {margin:10px auto}
+  #intro h2 {font-size:31px;margin-bottom:13px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  #intro .envoltorio {display:grid;grid-template-columns:32% 1fr;align-items:center;justify-items:center;width:min(78vw,620px);padding:42px 0 10px}
+  #caja {grid-row:1/4;grid-column:1;width:min(23vw,39svh)}
+  #intro h2 {margin:8px auto}
+  #intro .label {font-size:10px}
+  #saltar {top:12px}
+  dialog.jugando {width:min(88vw,650px);padding:14px 24px}
+  .jugando article {display:grid;grid-template-columns:45% 51%;column-gap:4%;align-items:center}
+  .jugando #juego {grid-column:2;grid-row:1/6}
+  .jugando #volver {margin-top:8px}
+  .jugando #mensaje {line-height:1.25}
+  .jugando #cerrar {right:0;margin-right:-20px}
+  .jugando #juego {margin-right:24px}
+  #juego>div {max-width:min(54dvh,210px)}
+}
+@media(max-width:350px) {
+  #intro h2,h1 {font-size:31px}
+  #intro .label {letter-spacing:1px}
+  #premio a {font-size:15px}
+}
+
+
+
+/* Fotos de portada y visor */
+.recuerdos button {display:block;width:100%;padding:0}
+.recuerdos span {position:relative;display:block;padding:7px 7px 22px;background:#fffdf6;box-shadow:0 6px 16px #602c1733}
+.recuerdos span:after {content:"";position:absolute;inset:7px 7px 22px;background:linear-gradient(110deg,transparent 38%,#fff9cb73 49%,#fff7dc22 55%,transparent 61%) 110% 0/320% 100%;pointer-events:none}
+.recuerdos button:after {content:"✦";position:absolute;right:-8px;top:16%;font-size:24px;color:#fff8da;text-shadow:0 0 5px #fabc53,0 0 10px #fff5b1}
+.recuerdos div:first-child button:after {right:auto;left:-6px;top:65%}
+.recuerdos div:first-child img {object-position:50% 40%}
+.recuerdos div:focus-within {z-index:2}
+#visor {width:fit-content;max-width:96vw;max-height:96dvh;margin:auto;padding:10px 10px 0;overflow:visible;background:#fffdf5;outline:none;border-radius:3px;box-shadow:0 22px 60px #07181660}
+#visor:before {display:none}
+#visor::backdrop {background:#0b1a19dc;backdrop-filter:blur(8px)}
+#visor img {display:block;width:auto;height:auto;max-width:min(88vw,680px);max-height:calc(90dvh - 74px);object-fit:contain;margin:0}
+#visor span {display:block;color:#ae2335;font-size:23px;line-height:46px}
+#visor button {position:absolute;top:15px;right:15px;z-index:1;width:46px;height:46px;border-radius:50%;background:#fffaf0f5;color:#962037;font:32px/1 Arial;box-shadow:0 2px 10px #20080833}
+@media(max-width:760px){
+  .recuerdos span {padding:5px 5px 17px}
+  .recuerdos span:after {inset:5px 5px 17px}
+}
+@media(min-width:761px){.recuerdos {top:60px;width:min(94%,1030px)}}
+@media(prefers-reduced-motion:no-preference){
+  .recuerdos span:after {animation:reflejo 7s ease-in-out infinite}
+  .recuerdos div:last-child span:after {animation-delay:-3s}
+  .recuerdos button:after {animation:centella 3.5s ease-in-out infinite}
+  #visor[open] {animation:ampliar .34s ease-out}
+}
+@keyframes mecer {50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes reflejo {0%,66%{background-position:110% 0}94%,100%{background-position:-10% 0}}
+@keyframes centella {50%{opacity:.35;transform:scale(.65) rotate(28deg)}}
+@keyframes ampliar {from{opacity:0;transform:scale(.87) rotate(-3deg)}}
+
+@media (orientation:landscape) and (max-height:540px) {#visor button {top:0;right:-56px}}
+#premio .ampliar {position:relative;padding:0;cursor:zoom-in;text-decoration:none}
+#premio .ampliar:after {content:"⤢";position:absolute;right:-4px;bottom:0;background:#155446;color:white;border-radius:50%;font:20px/30px Georgia;width:30px}
+#premio .ampliar img {display:block;animation:none}
+@media(max-width:760px),(max-height:540px) {
+  #premio .ampliar {grid-row:span 2;align-self:center;width:100%;max-width:116px}
+}
+#extra .gema {width:82px;height:70px;margin:14px auto;clip-path:polygon(20% 0,80% 0,100% 32%,50% 100%,0 32%);background:#ac4e97;color:white;font-size:35px;transition:background .5s}
+#extra .gema:before {content:"";display:block;height:100%;margin-bottom:-70px;background:conic-gradient(from 35deg at 50% 32%,#fff5,#0002,#fff4,#0002,#fff8,#fff2)}
+#extra .taza {font-size:35px;margin:12px auto}
+#extra.dia4 button:disabled {background:#28364d;color:#ddd}
+@media(prefers-reduced-motion:no-preference){#extra .gema {animation:flotar 4s ease-in-out infinite}}
